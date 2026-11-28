@@ -8,3 +8,5 @@ model_version = "latest"
 experiment_name = "Fraudulent_Transaction_Detection_Models_for_Finlora"
 repo_owner='babatundejulius911'
 repo_name='Fraudulent_Transaction_Detection_for_Finlora_Company'
+
+csv_path = os.path.join(BASE_DIR, 'dataset', 'artifacts', 'Cleaned_Data.csv')

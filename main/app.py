@@ -5,13 +5,13 @@ import mlflow
 import mlflow.sklearn
 import pandas as pd
 import asyncio
-
+from config.constant import csv_path
 from pathlib import Path
 from starlette.concurrency import run_in_threadpool
 
-from src.Training.Training_pipeline import TrainingPipeline
+from src.pipeline.training_pipeline import TrainingPipeline
 
-from src.inference.prediction import (
+from src.pipeline.inference_pipeline import (
     load_historical_data,
     predict_transaction,
     engineer_feature,
@@ -46,11 +46,7 @@ async def startup_event():
         model = None
 
     try:
-        BASE_DIR = Path(__file__).resolve().parent.parent
-        csv_path = BASE_DIR / "Finlora_Dataset" / "artifacts" / "Cleaned_Data.csv"
-
         historical_data = load_historical_data(csv_path)
-
         logging.info("Historical data successfully loaded")
 
     except Exception as e:
@@ -178,7 +174,7 @@ async def train_model():
 
             # Execute training pipeline
             training_result = await run_in_threadpool(
-                TrainingPipeline().model_trainer
+                TrainingPipeline().TrainModel
             )
 
             # Reload newly registered model
@@ -196,11 +192,11 @@ async def train_model():
                 "message": "Model retrained and automatically reloaded",
 
                 "metrics": {
-                    "accuracy": float(training_result[1]),
-                    "precision": float(training_result[2]),
-                    "recall": float(training_result[3]),
-                    "f1_score": float(training_result[4])
-                }
+                    "accuracy": float(training_result[0]),
+                    "f1_score": float(training_result[1]),
+                    "recall": float(training_result[2]),
+                    "precision": float(training_result[3])
+                } 
             }
 
         except Exception as e:
