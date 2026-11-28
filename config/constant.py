@@ -1,0 +1,10 @@
+import os
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(BASE_DIR, 'dataset', 'FinLora_Customer_Transaction_Dataset.csv')
+
+model_name = "Fraud_Detection_XGBoost_Pipeline"
+model_version = "latest"
+experiment_name = "Fraudulent_Transaction_Detection_Models_for_Finlora"
+repo_owner='babatundejulius911'
+repo_name='Fraudulent_Transaction_Detection_for_Finlora_Company'
